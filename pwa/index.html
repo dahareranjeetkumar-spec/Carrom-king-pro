@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C0F16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Royal Carrom Pro — Free-to-play 2 Player and 4 Player offline & AI Carrom board game." />
+  <title>Royal Carrom Pro</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="Royal Carrom Pro" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">ROYAL CARROM PRO</h1>
+          <span class="brand-sub">Fair-Play • Offline PWA</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="coin-pill" id="header-coins">1,250 Coins</span>
+        <button id="sound-toggle-btn" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+        <button id="install-pwa-btn" class="install-btn hidden" type="button">Install App</button>
+      </div>
+    </header>
+
+    <main id="screen-home" class="screen active">
+      <section class="hero-card">
+        <div class="hero-top">
+          <span class="fair-badge">100% Free-to-Play • Skill Only</span>
+          <button id="rules-btn" class="chip-btn" type="button">Queen Rules</button>
+        </div>
+        <div class="hero-profile">
+          <div class="avatar-circle" id="home-avatar">👑</div>
+          <div>
+            <h2 id="home-username">Royal Striker</h2>
+            <p id="home-stats">Knight • ELO 1200 • 0 Wins</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card daily-card" id="daily-reward-card">
+        <div>
+          <strong id="daily-title">Daily Royal Bonus Ready!</strong>
+          <p id="daily-sub">Claim free virtual Royal Coins every day</p>
+        </div>
+        <button id="claim-daily-btn" class="gold-btn small" type="button">Claim +150</button>
+      </section>
+
+      <div class="section-title">Offline &amp; AI Game Modes</div>
+
+      <section class="card mode-card">
+        <h3>Single Player vs Computer</h3>
+        <p class="muted">Play White vs Computer Black with realistic physics &amp; Queen cover rules.</p>
+        <div class="diff-row" role="group" aria-label="AI Difficulty">
+          <button class="diff-chip" data-diff="EASY" type="button">Easy (+50)</button>
+          <button class="diff-chip active" data-diff="MEDIUM" type="button">Medium (+100)</button>
+          <button class="diff-chip" data-diff="HARD" type="button">Hard (+200)</button>
+        </div>
+        <button id="play-vs-ai-btn" class="gold-btn full" type="button">Play vs Medium AI</button>
+      </section>
+
+      <section class="card mode-card row-between">
+        <div>
+          <h3>2 Player Carrom</h3>
+          <p class="muted">Pass &amp; Play on the same mobile device</p>
+        </div>
+        <button id="play-2p-btn" class="outline-gold-btn" type="button">Play 2P</button>
+      </section>
+
+      <section class="card mode-card">
+        <h3>4 Player Carrom • Team Doubles</h3>
+        <p class="muted">South &amp; North (White) vs East &amp; West (Black) across all 4 baselines.</p>
+        <div class="btn-grid-2">
+          <button id="play-4p-ai-btn" class="gold-btn" type="button">4P vs Bots</button>
+          <button id="play-4p-pass-btn" class="outline-gold-btn" type="button">4P Same Device</button>
+        </div>
+      </section>
+
+      <section class="card install-hint" id="a2hs-guide">
+        <strong>Android Chrome Install</strong>
+        <p class="muted">Tap Chrome's ⋮ menu and select <b>Add to Home screen</b> or <b>Install app</b> to play full-screen offline.</p>
+      </section>
+    </main>
+
+    <main id="screen-match" class="screen">
+      <div class="match-top">
+        <button id="exit-match-btn" class="outline-gold-btn small" type="button">← Lobby</button>
+        <span class="mode-pill" id="match-mode-label">Vs Computer</span>
+        <button id="restart-match-btn" class="outline-gold-btn small" type="button">Restart</button>
+      </div>
+
+      <section class="card scoreboard" id="scoreboard">
+        <div class="score-side active" id="score-p1-box">
+          <span class="dot white"></span>
+          <div>
+            <div class="score-name" id="p1-name">You</div>
+            <div class="score-pts" id="p1-pts">0 pts</div>
+          </div>
+        </div>
+        <div class="queen-badge" id="queen-status-badge">Queen: Board</div>
+        <div class="score-side right" id="score-p2-box">
+          <div>
+            <div class="score-name" id="p2-name">Bot</div>
+            <div class="score-pts" id="p2-pts">0 pts</div>
+          </div>
+          <span class="dot black"></span>
+        </div>
+      </section>
+
+      <div id="four-player-strip" class="seat-strip hidden">
+        <span class="seat-pill" data-seat="BOTTOM">S: You</span>
+        <span class="seat-pill" data-seat="RIGHT">E: Bot</span>
+        <span class="seat-pill" data-seat="TOP">N: Partner</span>
+        <span class="seat-pill" data-seat="LEFT">W: Bot</span>
+      </div>
+
+      <div class="turn-banner" id="turn-banner">Your Turn • Slide &amp; Pull Striker</div>
+
+      <div class="board-wrap">
+        <canvas id="carrom-canvas" width="720" height="720" aria-label="Royal Carrom Board"></canvas>
+      </div>
+
+      <section class="card slider-card">
+        <div class="row-between">
+          <span class="muted" id="slider-label">Slide Striker Along Baseline</span>
+          <span class="gold-text" id="aim-hint">Drag back on striker to shoot</span>
+        </div>
+        <input id="striker-slider" type="range" min="185" max="815" value="500" aria-label="Striker Baseline Position" />
+      </section>
+    </main>
+
+    <main id="screen-profile" class="screen">
+      <section class="card mode-card">
+        <h3>Player Profile</h3>
+        <label class="field-label" for="profile-name-input">Display Name</label>
+        <input id="profile-name-input" class="text-input" type="text" maxlength="20" value="Royal Striker" />
+        <div class="avatar-picker" id="avatar-picker">
+          <button class="av-opt active" data-av="👑" type="button">👑</button>
+          <button class="av-opt" data-av="🦁" type="button">🦁</button>
+          <button class="av-opt" data-av="⚔️" type="button">⚔️</button>
+          <button class="av-opt" data-av="🏆" type="button">🏆</button>
+          <button class="av-opt" data-av="🎯" type="button">🎯</button>
+        </div>
+        <button id="save-profile-btn" class="gold-btn full" type="button">Save Profile</button>
+      </section>
+
+      <section class="card mode-card">
+        <h3>Career Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-box"><strong id="stat-coins">1250</strong><span>Royal Coins</span></div>
+          <div class="stat-box"><strong id="stat-elo">1200</strong><span>ELO Rating</span></div>
+          <div class="stat-box"><strong id="stat-wins">0</strong><span>Wins</span></div>
+          <div class="stat-box"><strong id="stat-played">0</strong><span>Matches</span></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" data-nav="home" type="button">🏠 Arena</button>
+      <button class="nav-btn" data-nav="profile" type="button">👤 Profile</button>
+    </nav>
+  </div>
+
+  <div id="modal-overlay" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Title</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

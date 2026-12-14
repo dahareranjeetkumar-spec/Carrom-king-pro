@@ -1,0 +1,6 @@
+{
+  "name": "Royal Carrom Pro",
+  "description": "Professional Android Carrom board game featuring Offline AI, Online Multiplayer with live chat, and Tournaments with Royal Gold and Black styling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
